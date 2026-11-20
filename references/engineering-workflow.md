@@ -12,10 +12,10 @@
 
 Build an accurate mental model before writing code:
 
-1. **Read agent rules & platform configs**: Inspect and read all existing agent rules and instructions:
+1. **Read agent rules & platform configs (generate `AGENTS.md` if empty)**: Inspect and read all existing agent rules and instructions:
+   - Root agent configurations (`AGENTS.md`, `Agent.md`, `.github/copilot-instructions.md`). **If `AGENTS.md` is missing or empty, generate it first** by auditing the repo's manifests, build tools, test scripts, and directory conventions before writing code.
    - `.claude/` (`CLAUDE.md`, `.claude/rules/`, `.claude/settings.json`)
    - `.cursor/` (`.cursorrules`, `.cursor/rules/`)
-   - Root agent configurations (`AGENTS.md`, `Agent.md`, `.github/copilot-instructions.md`)
    - Local skill definitions (`.agents/skills/`, `.skills/`, `<available_skills>`)
 2. **Map project entry points and tooling**: Read README, manifest/build files, and CI configs to find the exact build, lint, format, and test commands.
 3. **Trace the execution path**: Follow the request or data flow from entry point (route/CLI/handler) through business logic down to persistence or external I/O.

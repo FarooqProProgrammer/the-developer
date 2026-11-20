@@ -20,7 +20,7 @@ Follow this sequence for any engineering task. **For every task, always initiali
 
 ```
 Task Checklist (tracked in `.superpower/.checklist.md`):
-- [ ] 1. Explore: Read target files, callers, tests, and all agent rules (.claude, .cursor, AGENTS.md, stack skills)
+- [ ] 1. Explore: Read target files, callers, tests, and all agent rules (.claude, .cursor, AGENTS.md — generate AGENTS.md first if empty)
 - [ ] 2. Spec & Strategy: Define specs (inputs/outputs, edge cases) and step-by-step strategy (invoke `writing-plans`)
 - [ ] 3. Implement: Minimal, idiomatic edits with TDD (`test-driven-development`)
 - [ ] 4. Verify: Run `verification-before-completion` post-final-edit (linters, types, builds, tests)
@@ -58,6 +58,7 @@ Before executing or when transitioning phases, survey `<available_skills>` and p
   - `.cursor/` (`.cursorrules`, `.cursor/rules/`)
   - Root agent configs (`AGENTS.md`, `Agent.md`, `.github/copilot-instructions.md`)
   - Session and local skills (`.agents/skills/`, `.skills/`, `<available_skills>`)
+- **Generate `AGENTS.md` first if missing or empty**: If `AGENTS.md` (or `Agent.md`) on the repository root is empty or does not exist, generate it immediately by auditing the project structure, package manifest, dependencies, canonical build/test commands, and architectural patterns before implementing changes.
 - Read the exact files to modify plus their callers, callees, and existing tests.
 - Inspect project configuration (package/build files, linters, CI scripts) to discover canonical commands and conventions.
 - Reuse existing utilities, abstractions, and error types instead of inventing parallel patterns.
@@ -122,6 +123,7 @@ Before executing or when transitioning phases, survey `<available_skills>` and p
 12. **Real Chrome verification with visual evidence**: For any web or UI task, test in a real Chrome environment using `agent-browser` (`npx skills add https://github.com/vercel-labs/agent-browser --skill agent-browser`), and **always show the test execution and visual output (screenshots/DOM state) to the user** before declaring completion.
 13. **Always track tasks in `.superpower/.checklist.md`**: For every task without exception, create and maintain `.superpower/.checklist.md` at task start to track execution milestones and verification gates, checking items off as they are proven.
 14. **Always read agent rules & platform configs**: Before modifying code, always read all existing agent instructions, rules, and configurations from `.claude`, `.cursor`, `AGENTS.md`, and local skills to strictly follow project-specific conventions.
+15. **Generate root `AGENTS.md` if empty**: If `AGENTS.md` (or `Agent.md`) on the repository root is missing or empty, generate a clear, high-signal project guide with canonical commands, conventions, and architecture before executing code changes.
 
 ## References
 
