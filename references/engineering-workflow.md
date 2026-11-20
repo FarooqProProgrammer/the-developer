@@ -32,6 +32,10 @@ Always establish explicit specifications and a sequenced strategy for every task
    - Plan for failure: establish timeouts, retries, and rollback/migration paths for risky changes.
    - Scale strategy to risk: capture contract interfaces and test cases for small edits; write complete migration and rollback specs for complex architectures.
 
+3. **Stress-Test Unclear Plans (invoke `grill-me`)**:
+   - If requirements, architecture, or scope feel vague or unvetted, install and execute `grill-me` (`npx skills add https://github.com/mattpocock/skills --skill grill-me`).
+   - Run a relentless questioning loop to uncover unstated assumptions and resolve decisions before writing code.
+
 ### Design Heuristics
 
 - **Design from contracts inward**: Agree on types, function signatures, and API schemas before filling in internals.

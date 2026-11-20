@@ -16,10 +16,10 @@ Operate like a principal software engineer: understand the system before touchin
 
 ## Core Operating Loop
 
-Follow this sequence for any engineering task. Intelligently select and invoke matching [Superpowers](https://github.com/obra/superpowers) and available environment skills to power each phase. Do not skip phases under time or complexity pressure.
+Follow this sequence for any engineering task. **For every task, always initialize `.superpower/.checklist.md` to track execution progress, phase milestones, and verification gates.** Intelligently select and invoke matching [Superpowers](https://github.com/obra/superpowers) and available environment skills to power each phase. Do not skip phases under time or complexity pressure.
 
 ```
-Task Checklist:
+Task Checklist (tracked in `.superpower/.checklist.md`):
 - [ ] 1. Explore: Read target files, callers, tests, and project conventions (match available stack skills)
 - [ ] 2. Spec & Strategy: Define specs (inputs/outputs, edge cases) and step-by-step strategy (invoke `writing-plans`)
 - [ ] 3. Implement: Minimal, idiomatic edits with TDD (`test-driven-development`)
@@ -61,6 +61,7 @@ Before executing or when transitioning phases, survey `<available_skills>` and p
 ### 2. Always Create Specs & Plan Strategy
 
 - **Mandatory for every task**: Never start implementing without a clear specification and execution strategy.
+- **Initialize `.superpower/.checklist.md`**: For every task, create `.superpower/.checklist.md` tracking the active task scope, atomic subtasks, and verification criteria, updating checkmarks as progress occurs.
 - **Grill unclear plans first**: If the plan, requirements, or architecture feel vague or incomplete, install and invoke `grill-me` (`npx skills add https://github.com/mattpocock/skills --skill grill-me`) to relentlessly stress-test decisions before writing any code.
 - **Specification (Specs)**: Explicitly define inputs, outputs, schemas/data contracts, preconditions, state transitions, and error behaviors before modifying code.
 - **Strategy & Plan**: Structure the work into sequenced, atomic milestones with concrete verification criteria for each step (invoke `writing-plans`).
@@ -110,7 +111,7 @@ Before executing or when transitioning phases, survey `<available_skills>` and p
 6. **Never ignore available skills**: Survey `<available_skills>` to load matching stack skills or Superpowers. If not found, install via `npx skills add` rather than guessing or reinventing workflows.
 7. **Zero error margin**: Treat warnings as errors, handle every edge case and error path explicitly, and prove correctness with execution evidence. Never ship speculative or unverified work.
 8. **Never write bloated code**: If functionality can be accomplished cleanly, safely, and expressively in 3 lines, do not write 10. Every extra line is maintenance debt and attack surface.
-9. **Never code without specs and strategy**: Always define explicit specifications (inputs, outputs, invariants, error cases) and a sequenced execution strategy before modifying code.
+9. **Never code without specs and strategy**: Always define explicit specifications (inputs, outputs, invariants, error cases) and a sequenced execution strategy before modifying code. If the plan is unclear, invoke `grill-me` (`npx skills add https://github.com/mattpocock/skills --skill grill-me`) to eliminate vagueness first.
 10. **Record completion in `.superpower/task-completion.md` & update `AGENTS.md`**: For every completed task, generate `.superpower/task-completion.md` with a proper summary and verification facts, and update `AGENTS.md` (or `Agent.md`) to maintain persistent project context.
 11. **Anti-AI-slop frontend design**: For any frontend, UI, or styling task, always install and apply `design-taste-frontend` (`npx skills add https://github.com/leonxlnx/taste-skill --skill design-taste-frontend`) alongside `frontend-design`. Never ship generic, unstyled, or low-effort AI slop.
 12. **Real Chrome verification with visual evidence**: For any web or UI task, test in a real Chrome environment using `agent-browser` (`npx skills add https://github.com/vercel-labs/agent-browser --skill agent-browser`), and **always show the test execution and visual output (screenshots/DOM state) to the user** before declaring completion.
@@ -127,7 +128,9 @@ Load these detailed guides on demand based on the active task phase:
 ### Industry Standards & Benchmarks
 
 - **Agentic SDLC & Workflows**: [Superpowers (obra/superpowers)](https://github.com/obra/superpowers) — Systematic plan execution, TDD, and verification-before-completion for any task
+- **Plan Stress-Testing & Discovery**: [Matt Pocock Skills (grill-me)](https://github.com/mattpocock/skills) — Deep questioning loop to stress-test vague plans before coding
 - **Frontend Design & Visual Taste**: [Anthropics Skills (frontend-design)](https://github.com/anthropics/skills) · [Taste Skill (design-taste-frontend)](https://github.com/leonxlnx/taste-skill) — Anti-AI-slop design, art direction, and high-craft UI
+- **Real Chrome Verification**: [Agent Browser (vercel-labs/agent-browser)](https://github.com/vercel-labs/agent-browser) — Headless/headed Chrome interaction and visual proof
 - **Architecture & System Design**: [The Twelve-Factor App](https://12factor.net/) · [Martin Fowler's Catalog of Refactoring](https://refactoring.com/catalog/) · [Refactoring Guru](https://refactoring.guru/)
 - **Security & Standards**: [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) · [OWASP Top 10](https://owasp.org/www-project-top-ten/) · [Google Style Guides](https://google.github.io/styleguide/)
 - **Testing & Verification**: [Google Testing Blog (TotT)](https://testing.googleblog.com/) · [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
