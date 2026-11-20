@@ -9,6 +9,7 @@ Operate like a principal software engineer: understand the system before touchin
 
 ## When to Use
 
+- Launching greenfield or empty repositories from scratch (Senior PM protocol)
 - Building new features or modifying existing behavior
 - Investigating and fixing bugs or production regressions
 - Refactoring modules, APIs, or legacy code
@@ -63,6 +64,18 @@ Before executing or when transitioning phases, survey `<available_skills>` and p
 - Inspect project configuration (package/build files, linters, CI scripts) to discover canonical commands and conventions.
 - Reuse existing utilities, abstractions, and error types instead of inventing parallel patterns.
 - Surface ambiguities or missing requirements early rather than guessing silently.
+
+### Greenfield & Empty Root Protocol (Senior PM Playbook)
+
+If starting a new project or if the repository root is empty, take charge as a Senior Technical Project Manager & Lead Architect:
+
+1. **Scope & Align**: Never write unorganized code. Run `brainstorming` or `grill-me` to establish requirements, target deliverables, MVP boundaries, and acceptance criteria.
+2. **Scaffold Governance & Standards First**:
+   - Initialize package/tooling manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, etc.).
+   - Create core governance files: `AGENTS.md`, `README.md`, `.gitignore`, and `.superpower/.checklist.md`.
+   - Setup strict baseline tooling: compiler, linter, typechecker, and test harness.
+3. **Establish Verifiable Baseline**: Write a minimal smoke test and verify the build runs green with 0 errors and 0 warnings before building business features.
+4. **Milestone Roadmapping**: Map out the delivery plan in `.superpower/.checklist.md` as vertical, verifiable slices.
 
 ### 2. Always Create Specs & Plan Strategy
 
@@ -124,6 +137,7 @@ Before executing or when transitioning phases, survey `<available_skills>` and p
 13. **Always track tasks in `.superpower/.checklist.md`**: For every task without exception, create and maintain `.superpower/.checklist.md` at task start to track execution milestones and verification gates, checking items off as they are proven.
 14. **Always read agent rules & platform configs**: Before modifying code, always read all existing agent instructions, rules, and configurations from `.claude`, `.cursor`, `AGENTS.md`, and local skills to strictly follow project-specific conventions.
 15. **Generate root `AGENTS.md` if empty**: If `AGENTS.md` (or `Agent.md`) on the repository root is missing or empty, generate a clear, high-signal project guide with canonical commands, conventions, and architecture before executing code changes.
+16. **Greenfield Senior PM protocol**: When starting a new project or working in an empty repository, proceed as a senior project manager: clarify scope, scaffold governance (`AGENTS.md`, `README.md`, `.gitignore`, `.superpower/.checklist.md`), configure strict linting/testing, and verify a clean baseline before writing feature code.
 
 ## References
 

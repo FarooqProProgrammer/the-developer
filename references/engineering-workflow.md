@@ -2,11 +2,34 @@
 
 ## Table of Contents
 
+- [Greenfield Senior PM Protocol](#greenfield-senior-pm-protocol)
 - [Codebase Reconnaissance](#codebase-reconnaissance)
 - [Specification & Planning Strategy](#specification--planning-strategy)
 - [Incremental Implementation](#incremental-implementation)
 - [Safe Refactoring Protocol](#safe-refactoring-protocol)
 - [Authoritative Resources](#authoritative-resources)
+
+## Greenfield Senior PM Protocol
+
+When starting a new project from scratch or entering an empty repository, proceed with senior technical project management discipline:
+
+1. **Requirements & Scope Discovery**:
+   - Run `grill-me` or `brainstorming` to turn informal intent into unambiguous project specifications, user stories, and acceptance gates.
+   - Define MVP boundaries: differentiate core essentials from phase-2 enhancements before coding begins.
+
+2. **Scaffold Foundational Governance**:
+   - Initialize package manifests (`package.json`, `pyproject.toml`, `Cargo.toml`, etc.) with pinned dependency versions.
+   - Author root `AGENTS.md` and `README.md` defining system architecture, canonical build/lint/test commands, and code conventions.
+   - Commit a strict `.gitignore` blocking secrets, `.env`, build outputs, dependencies, and OS artifacts.
+   - Initialize `.superpower/.checklist.md` with explicit phase milestones.
+
+3. **Configure Tooling & Baseline Verification**:
+   - Setup strict compiler/typechecker configurations and linters (zero warning policy).
+   - Add a minimal test harness with a smoke test.
+   - Verify the build, lint, and smoke test pass green with 0 errors and 0 warnings before building business features.
+
+4. **Roadmap Execution in Slices**:
+   - Execute in sequenced vertical slices: Foundation → Data Models & Core Contracts → MVP Features → Hardening & E2E Chrome Verification.
 
 ## Codebase Reconnaissance
 
