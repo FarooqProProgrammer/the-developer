@@ -12,11 +12,16 @@
 
 Build an accurate mental model before writing code:
 
-1. **Map project entry points and tooling**: Read README, manifest/build files, and CI configs to find the exact build, lint, format, and test commands.
-2. **Trace the execution path**: Follow the request or data flow from entry point (route/CLI/handler) through business logic down to persistence or external I/O.
-3. **Inspect neighbors**: Check sibling modules for naming conventions, folder layout, error-handling idioms, and test style.
-4. **Check blast radius**: Search for all references and callers of any symbol, schema, or config key you plan to alter.
-5. **Match and install skills**: Survey `<available_skills>` for matching technology stacks (languages, frameworks, DBs) or workflow superpowers (`brainstorming`, `writing-plans`). If a required skill is missing, search and install it via `npx skills add https://github.com/vercel-labs/skills --skill find-skills` or `npx skills find [query]`.
+1. **Read agent rules & platform configs**: Inspect and read all existing agent rules and instructions:
+   - `.claude/` (`CLAUDE.md`, `.claude/rules/`, `.claude/settings.json`)
+   - `.cursor/` (`.cursorrules`, `.cursor/rules/`)
+   - Root agent configurations (`AGENTS.md`, `Agent.md`, `.github/copilot-instructions.md`)
+   - Local skill definitions (`.agents/skills/`, `.skills/`, `<available_skills>`)
+2. **Map project entry points and tooling**: Read README, manifest/build files, and CI configs to find the exact build, lint, format, and test commands.
+3. **Trace the execution path**: Follow the request or data flow from entry point (route/CLI/handler) through business logic down to persistence or external I/O.
+4. **Inspect neighbors**: Check sibling modules for naming conventions, folder layout, error-handling idioms, and test style.
+5. **Check blast radius**: Search for all references and callers of any symbol, schema, or config key you plan to alter.
+6. **Match and install skills**: Survey `<available_skills>` for matching technology stacks (languages, frameworks, DBs) or workflow superpowers (`brainstorming`, `writing-plans`). If a required skill is missing, search and install it via `npx skills add https://github.com/vercel-labs/skills --skill find-skills` or `npx skills find [query]`.
 
 ## Specification & Planning Strategy
 
@@ -35,6 +40,10 @@ Always establish explicit specifications and a sequenced strategy for every task
 3. **Stress-Test Unclear Plans (invoke `grill-me`)**:
    - If requirements, architecture, or scope feel vague or unvetted, install and execute `grill-me` (`npx skills add https://github.com/mattpocock/skills --skill grill-me`).
    - Run a relentless questioning loop to uncover unstated assumptions and resolve decisions before writing code.
+
+4. **Track Execution in `.superpower/.checklist.md`**:
+   - For every task, create `.superpower/.checklist.md` before making any code edits.
+   - Include the 6-phase checklist and granular subtasks, updating checkmarks as steps are executed and verified.
 
 ### Design Heuristics
 
