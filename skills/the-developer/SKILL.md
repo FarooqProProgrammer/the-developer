@@ -45,7 +45,8 @@ Track progress in `.superpower/.checklist.md` (check off items only after verifi
 - **Multi-step plans & parallel execution**: Use `writing-plans`, then **always use parallel agent execution** (`dispatching-parallel-agents` or `subagent-driven-development`) whenever subtasks, file explorations, or independent checks can run concurrently.
 - **Bugs & regressions**: Use `systematic-debugging` (reproduce → isolate → hypothesize → failing test → fix root cause).
 - **Implementation & handoff**: Use `test-driven-development` and `verification-before-completion`.
-- **UI / Frontend features**: Load `frontend-design` and `design-taste-frontend` (or available UI/design-system skills) to prevent generic AI-slop layouts.
+- **UI / Frontend features**: Load `ui` (`npx @lhi/ui-skill --antigravity` / `--all`, or `--material` for Material Design 3), `frontend-design`, and `design-taste-frontend` (or available UI/design-system skills) to anchor to design tokens and prevent generic AI-slop layouts.
+- **Missing Logo / Brand Mark**: If a project has no logo asset, load `logo-design` (install if missing: `npx skills add kaankiziltug/logo-design-skill`) to generate a clean brand logo instead of using broken placeholders.
 - **Browser verification (UI tasks)**: Use available browser tools (`agent-browser`, Playwright, or Chrome DevTools MCP) to test real rendered flows and present screenshots/DOM output to the user.
 - **Missing skills & `mattpocock/skills`**: Prefer native tools/MCPs first. When a specialized workflow is needed and missing locally, install from [mattpocock/skills](https://www.skills.sh/mattpocock/skills) (`npx skills add mattpocock/skills --skill <name>`) or other registries (`vercel-labs/skills`, `anthropics/skills`, `leonxlnx/taste-skill`, `vercel-labs/agent-browser`, `cathrynlavery/diagram-design`) when `npx` is available and appropriate for the environment—then **auto-load immediately** after installation.
 
