@@ -1,0 +1,26 @@
+{
+  "name": "the-developer",
+  "displayName": "The Developer",
+  "version": "1.0.0",
+  "description": "Senior-level software engineering discipline: mandatory spec & plan, parallel agent execution, TDD, zero-defect verification, and clean git workflows.",
+  "suggestedPrompts": [
+    "Plan and implement this feature using parallel agents",
+    "Debug this failing test and verify the root cause"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "engineering",
+    "planning",
+    "parallel-agents",
+    "tdd",
+    "debugging",
+    "security",
+    "workflows"
+  ],
+  "author": {
+    "name": "FarooqProProgrammer"
+  },
+  "homepage": "https://github.com/FarooqProProgrammer/the-developer",
+  "repository": "https://github.com/FarooqProProgrammer/the-developer",
+  "license": "MIT"
+}

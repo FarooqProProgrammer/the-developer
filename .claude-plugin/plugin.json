@@ -1,0 +1,21 @@
+{
+  "name": "the-developer",
+  "description": "Senior-level software engineering discipline for coding agents: mandatory spec & plan, parallel agent execution, TDD, zero-defect verification, and clean git workflows.",
+  "version": "1.0.0",
+  "author": {
+    "name": "FarooqProProgrammer"
+  },
+  "homepage": "https://github.com/FarooqProProgrammer/the-developer",
+  "repository": "https://github.com/FarooqProProgrammer/the-developer",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "engineering",
+    "tdd",
+    "planning",
+    "parallel-agents",
+    "debugging",
+    "code-review",
+    "security"
+  ]
+}

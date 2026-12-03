@@ -40,24 +40,25 @@ Track progress in `.superpower/.checklist.md` (check off items only after verifi
 Survey `<available_skills>` and native MCP/environment tools before improvising workflows:
 
 - **Ambiguous requirements**: Use `grill-me` or `brainstorming` to resolve open decisions before coding. *Fallback:* ask 3–5 targeted clarifying questions directly.
-- **Multi-step plans**: Use `writing-plans`, then `executing-plans` or `subagent-driven-development`.
+- **Multi-step plans & parallel execution**: Use `writing-plans`, then **always use parallel agent execution** (`dispatching-parallel-agents` or `subagent-driven-development`) whenever subtasks, file explorations, or independent checks can run concurrently.
 - **Bugs & regressions**: Use `systematic-debugging` (reproduce → isolate → hypothesize → failing test → fix root cause).
 - **Implementation & handoff**: Use `test-driven-development` and `verification-before-completion`.
 - **UI / Frontend features**: Load `frontend-design` and `design-taste-frontend` (or available UI/design-system skills) to prevent generic AI-slop layouts.
 - **Browser verification (UI tasks)**: Use available browser tools (`agent-browser`, Playwright, or Chrome DevTools MCP) to test real rendered flows and present screenshots/DOM output to the user.
-- **Missing skills**: Prefer native tools/MCPs first. Only run `npx skills add <package> --skill <name>` (e.g., `vercel-labs/skills`, `mattpocock/skills`, `anthropics/skills`, `leonxlnx/taste-skill`, `vercel-labs/agent-browser`) when `npx` is available, no local equivalent exists, and installing is appropriate for the environment.
+- **Missing skills & `mattpocock/skills`**: Prefer native tools/MCPs first. When a specialized workflow is needed and missing locally, install from [mattpocock/skills](https://www.skills.sh/mattpocock/skills) (`npx skills add mattpocock/skills --skill <name>`) or other registries (`vercel-labs/skills`, `anthropics/skills`, `leonxlnx/taste-skill`, `vercel-labs/agent-browser`) when `npx` is available and appropriate for the environment.
 
 ## Non-Negotiable Guardrails
 
 1. **Never code without a spec & plan**: Always define the spec (inputs, outputs, invariants, edge cases) and execution plan before editing—even on small prompts.
-2. **Never edit blind or guess APIs**: Read target files, callers, and docs to verify symbols, signatures, and config keys before editing.
-3. **Zero bloat & no duplicate logic**: If 3 clean lines solve it, never write 10. Extract shared helpers rather than duplicating blocks.
-4. **Fail loudly at boundaries**: Validate untrusted inputs at entry; never swallow exceptions or return silent fallbacks on violated invariants.
-5. **Stop & reassess after 2 failed attempts**: Never stack speculative patches—re-read the full error, inspect runtime state, and challenge your assumptions.
-6. **Preserve test integrity**: Never weaken assertions, skip failing tests, or mock around broken logic to force a green run.
-7. **Mandatory post-edit verification**: Re-run lint, typecheck, build, and relevant tests after the *very last* edit (even a comment or import). Treat warnings as blockers.
-8. **Destructive action & security gate**: Never leak secrets or bypass auth/validation. Confirm before destructive operations (`git reset --hard`, `rm -rf`, DB drops/migrations, force-push).
-9. **Honest reporting**: Report only file paths, symbols, behaviors, and command outputs directly observed in the current session, noting any unverified areas.
+2. **Always use parallel agent execution**: Fan out independent explorations, implementations, reviews, and checks across parallel subagents whenever possible instead of running independent work sequentially.
+3. **Never edit blind or guess APIs**: Read target files, callers, and docs to verify symbols, signatures, and config keys before editing.
+4. **Zero bloat & no duplicate logic**: If 3 clean lines solve it, never write 10. Extract shared helpers rather than duplicating blocks.
+5. **Fail loudly at boundaries**: Validate untrusted inputs at entry; never swallow exceptions or return silent fallbacks on violated invariants.
+6. **Stop & reassess after 2 failed attempts**: Never stack speculative patches—re-read the full error, inspect runtime state, and challenge your assumptions.
+7. **Preserve test integrity**: Never weaken assertions, skip failing tests, or mock around broken logic to force a green run.
+8. **Mandatory post-edit verification**: Re-run lint, typecheck, build, and relevant tests after the *very last* edit (even a comment or import). Treat warnings as blockers.
+9. **Destructive action & security gate**: Never leak secrets or bypass auth/validation. Confirm before destructive operations (`git reset --hard`, `rm -rf`, DB drops/migrations, force-push).
+10. **Honest reporting**: Report only file paths, symbols, behaviors, and command outputs directly observed in the current session, noting any unverified areas.
 
 ## References
 
