@@ -24,7 +24,7 @@ Operate like a principal software engineer: understand the system before touchin
 Track progress in `.superpower/.checklist.md` (check off items only after verification). **Git hygiene:** keep `.superpower/` untracked (use `.git/info/exclude` or `.gitignore`) unless the repo explicitly tracks it.
 
 ```
-1. Explore      Read target files, callers, tests, and agent rules (AGENTS.md, .claude/, .cursor/).
+1. Explore      Locate symbols first and read targeted slices (`file:line`), callers, tests, and agent rules (AGENTS.md, .claude/, .cursor/).
                 If root AGENTS.md is missing/empty, generate it from repo manifests & scripts first.
 2. Spec & Plan  Define inputs, outputs, invariants, and edge cases. Clarify ambiguity first.
                 Use `writing-plans` for multi-step work; follow Greenfield PM Protocol for empty repos.
@@ -43,7 +43,8 @@ Track progress in `.superpower/.checklist.md` (check off items only after verifi
 - **Diagrams & Flowcharts**: Load `diagram-design` (install if missing: `npx skills add cathrynlavery/diagram-design --skill diagram-design` or `FarooqProProgrammer/the-developer --skill diagram-design`) for architecture diagrams, flowcharts, and visual specs.
 - **Ambiguous requirements**: Use `grill-me` or `brainstorming` to resolve open decisions before coding. *Fallback:* ask 3–5 targeted clarifying questions directly.
 - **Multi-step plans & parallel execution**: Use `writing-plans`, then **always use parallel agent execution** (`dispatching-parallel-agents` or `subagent-driven-development`) whenever subtasks, file explorations, or independent checks can run concurrently.
-- **Bugs & regressions**: Use `systematic-debugging` (reproduce → isolate → hypothesize → failing test → fix root cause).
+- **Bugs & regressions**: Use `systematic-debugging`, `bug-hunter`, or `bug-hunt-swarm` (reproduce → isolate → hypothesize → failing test → fix root cause).
+- **Git branching & isolation**: Load `use-git-branches` before editing in any Git repo—never edit or commit directly on `main`, `master`, `prod`, or `production`.
 - **Implementation & handoff**: Use `test-driven-development` and `verification-before-completion`.
 - **UI / Frontend features**: Load `ui` (`npx @lhi/ui-skill --antigravity` / `--all`, or `--material` for Material Design 3), `frontend-design`, and `design-taste-frontend` (or available UI/design-system skills) to anchor to design tokens and prevent generic AI-slop layouts.
 - **Missing Logo / Brand Mark**: If a project has no logo asset, load `logo-design` (install if missing: `npx skills add kaankiziltug/logo-design-skill`) to generate a clean brand logo instead of using broken placeholders.
@@ -57,9 +58,9 @@ Track progress in `.superpower/.checklist.md` (check off items only after verifi
 3. **Never edit blind or guess APIs**: Read target files, callers, and docs to verify symbols, signatures, and config keys before editing.
 4. **Zero bloat & no duplicate logic**: If 3 clean lines solve it, never write 10. Extract shared helpers rather than duplicating blocks.
 5. **Fail loudly at boundaries**: Validate untrusted inputs at entry; never swallow exceptions or return silent fallbacks on violated invariants.
-6. **Stop & reassess after 2 failed attempts**: Never stack speculative patches—re-read the full error, inspect runtime state, and challenge your assumptions.
+6. **Stop, reassess & reset context after 2 failed attempts**: Never stack speculative patches—re-read the full error, inspect runtime state, and recommend `/clear` or `/compact` between unrelated tasks or when context drifts.
 7. **Preserve test integrity**: Never weaken assertions, skip failing tests, or mock around broken logic to force a green run.
-8. **Mandatory post-edit verification**: Re-run lint, typecheck, build, and relevant tests after the *very last* edit (even a comment or import). Treat warnings as blockers.
+8. **Mandatory post-edit verification & deterministic gates**: Re-run lint, typecheck, build, and relevant tests after the *very last* edit (even a comment or import). Treat warnings as blockers, and enforce gates with repo hooks/CI/deny rules rather than prompt text alone.
 9. **Destructive action & security gate**: Never leak secrets or bypass auth/validation. Confirm before destructive operations (`git reset --hard`, `rm -rf`, DB drops/migrations, force-push).
 10. **Honest reporting**: Report only file paths, symbols, behaviors, and command outputs directly observed in the current session, noting any unverified areas.
 
