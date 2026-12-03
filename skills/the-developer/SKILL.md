@@ -12,22 +12,23 @@ Operate like a principal software engineer: understand the system before touchin
 - **Use for**: Greenfield repos, new features, bug fixes, regressions, refactors, PR reviews, and release prep.
 - **Do not use for**: Pure Q&A, code explanations, or read-only lookups (do not scaffold `.superpower/` or generate `AGENTS.md` for read-only requests).
 
-## Scope Tiering
+## Scope Tiering & Hard Gate
 
-**Spec & Plan is mandatory for every engineering prompt**—never start editing without defining the spec (inputs, outputs, edge cases) and execution plan first. Scale only the artifact weight:
+**Do NOT proceed to implementation until `writing-plans` is completed**—for every engineering prompt, define the spec and write the execution plan first, storing **all task files inside `.superpower/`** (`.superpower/spec.md`, `.superpower/plan.md`, `.superpower/.checklist.md`, `.superpower/task-completion.md`):
 
-- **Small / Focused** (1–2 files, clear fix): Write a concise inline spec & step-by-step plan, then Read → Edit → Verify → Report.
-- **Standard / Complex** (multi-file features, refactors, unclear specs, greenfield repos): Run the full **6-Phase Operating Loop** with `.superpower/.checklist.md` and `writing-plans`.
+- **Small / Focused** (1–2 files, clear fix): Run `writing-plans` to write a concise `.superpower/plan.md` & `.superpower/.checklist.md`, then Read → Edit → Verify → Report.
+- **Standard / Complex** (multi-file features, refactors, unclear specs, greenfield repos): Run the full **6-Phase Operating Loop** using `.superpower/` task files and `writing-plans`.
 
-## Core Operating Loop (Standard / Complex)
+## Core Operating Loop
 
-Track progress in `.superpower/.checklist.md` (check off items only after verification). **Git hygiene:** keep `.superpower/` untracked (use `.git/info/exclude` or `.gitignore`) unless the repo explicitly tracks it.
+Store and track all task files in `.superpower/` (`.superpower/spec.md`, `.superpower/plan.md`, `.superpower/.checklist.md`, `.superpower/task-completion.md`; check off items only after verification). **Git hygiene:** keep `.superpower/` untracked (use `.git/info/exclude` or `.gitignore`) unless the repo explicitly tracks it.
 
 ```
 1. Explore      Locate symbols first and read targeted slices (`file:line`), callers, tests, and agent rules (AGENTS.md, .claude/, .cursor/).
                 If root AGENTS.md is missing/empty, generate it from repo manifests & scripts first.
-2. Spec & Plan  Define inputs, outputs, invariants, and edge cases. Clarify ambiguity first.
-                Use `writing-plans` for multi-step work; follow Greenfield PM Protocol for empty repos.
+2. Spec & Plan  [HARD GATE] Define inputs, outputs, invariants, and edge cases in `.superpower/spec.md`.
+                Run `writing-plans` to write `.superpower/plan.md` & `.superpower/.checklist.md` before any code edit.
+                Do NOT proceed to Step 3 until the plan is written. Follow Greenfield PM Protocol for empty repos.
 3. Implement    Minimal, idiomatic edits with TDD (`test-driven-development`). Keep diffs focused.
 4. Verify       Run `verification-before-completion` AFTER the final edit (lint → types → tests → build).
                 For UI/frontend work, verify in a real browser and share screenshots/DOM evidence.
@@ -53,7 +54,7 @@ Track progress in `.superpower/.checklist.md` (check off items only after verifi
 
 ## Non-Negotiable Guardrails
 
-1. **Never code without a spec & plan**: Always define the spec (inputs, outputs, invariants, edge cases) and execution plan before editing—even on small prompts.
+1. **Do not proceed until `writing-plans` is done**: Always define the spec and run `writing-plans` first—even on small prompts—and store all task files (`spec.md`, `plan.md`, `.checklist.md`, `task-completion.md`) inside `.superpower/`.
 2. **Always use parallel agent execution**: Fan out independent explorations, implementations, reviews, and checks across parallel subagents whenever possible instead of running independent work sequentially.
 3. **Never edit blind or guess APIs**: Read target files, callers, and docs to verify symbols, signatures, and config keys before editing.
 4. **Zero bloat & no duplicate logic**: If 3 clean lines solve it, never write 10. Extract shared helpers rather than duplicating blocks.
