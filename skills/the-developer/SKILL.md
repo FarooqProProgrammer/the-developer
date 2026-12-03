@@ -37,15 +37,17 @@ Track progress in `.superpower/.checklist.md` (check off items only after verifi
 
 ## Skill & Tool Selection
 
-Survey `<available_skills>` and native MCP/environment tools before improvising workflows:
+**Auto-load installed skills & plugins:** Survey `<available_skills>`, `.agents/skills/`, and installed plugins at task start—automatically load and apply every relevant installed skill or plugin for the active task before improvising workflows:
 
+- **Spec-Driven Development**: Load `spec-driven-development` (install if missing: `npx skills add FarooqProProgrammer/the-developer --skill spec-driven-development`) to lock contracts, invariants, edge cases, and acceptance criteria before coding.
+- **Diagrams & Flowcharts**: Load `diagram-design` (install if missing: `npx skills add cathrynlavery/diagram-design --skill diagram-design` or `FarooqProProgrammer/the-developer --skill diagram-design`) for architecture diagrams, flowcharts, and visual specs.
 - **Ambiguous requirements**: Use `grill-me` or `brainstorming` to resolve open decisions before coding. *Fallback:* ask 3–5 targeted clarifying questions directly.
 - **Multi-step plans & parallel execution**: Use `writing-plans`, then **always use parallel agent execution** (`dispatching-parallel-agents` or `subagent-driven-development`) whenever subtasks, file explorations, or independent checks can run concurrently.
 - **Bugs & regressions**: Use `systematic-debugging` (reproduce → isolate → hypothesize → failing test → fix root cause).
 - **Implementation & handoff**: Use `test-driven-development` and `verification-before-completion`.
 - **UI / Frontend features**: Load `frontend-design` and `design-taste-frontend` (or available UI/design-system skills) to prevent generic AI-slop layouts.
 - **Browser verification (UI tasks)**: Use available browser tools (`agent-browser`, Playwright, or Chrome DevTools MCP) to test real rendered flows and present screenshots/DOM output to the user.
-- **Missing skills & `mattpocock/skills`**: Prefer native tools/MCPs first. When a specialized workflow is needed and missing locally, install from [mattpocock/skills](https://www.skills.sh/mattpocock/skills) (`npx skills add mattpocock/skills --skill <name>`) or other registries (`vercel-labs/skills`, `anthropics/skills`, `leonxlnx/taste-skill`, `vercel-labs/agent-browser`) when `npx` is available and appropriate for the environment.
+- **Missing skills & `mattpocock/skills`**: Prefer native tools/MCPs first. When a specialized workflow is needed and missing locally, install from [mattpocock/skills](https://www.skills.sh/mattpocock/skills) (`npx skills add mattpocock/skills --skill <name>`) or other registries (`vercel-labs/skills`, `anthropics/skills`, `leonxlnx/taste-skill`, `vercel-labs/agent-browser`, `cathrynlavery/diagram-design`) when `npx` is available and appropriate for the environment—then **auto-load immediately** after installation.
 
 ## Non-Negotiable Guardrails
 
