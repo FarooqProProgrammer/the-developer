@@ -1,0 +1,26 @@
+{
+  "name": "developer",
+  "version": "0.1.0",
+  "description": "Spec -> Plan -> Tasks -> Prototype workflow, skills, rules, and agents for Antigravity and Claude.",
+  "author": "Muhammad",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "The Developer",
+    "shortDescription": "Structured spec -> plan -> tasks -> prototype workflow with brainstorming, code review, verification, and UI/design skills.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Skills",
+      "Hooks",
+      "Subagents",
+      "Workflow"
+    ],
+    "defaultPrompt": [
+      "use-developer for this feature",
+      "init this repository",
+      "brainstorming a new idea",
+      "write-spec for this feature",
+      "verification-before-completion"
+    ]
+  }
+}

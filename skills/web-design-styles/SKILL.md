@@ -54,7 +54,35 @@ Use this catalog to pick a coherent **Responsive Type + Structural Layout + Visu
 - **Wabi-Sabi:** Natural textures, muted earthy tones, calm asymmetry. *Best for:* wellness, craft, architecture, slow-living brands.
 - **Ethereal / Surreal:** Dreamy lighting, soft blur, atmospheric photography. *Best for:* art, editorial campaigns, avant-garde brands.
 
-## 4. Choosing & Guardrails
+## 4. Recommended Design by Website Type
+
+| Website Type | Best Layout(s) | Recommended Aesthetic(s) | Key Focus |
+|---|---|---|---|
+| **E-commerce / Online Store** | Card / Grid + Hero-Centric | Minimalism, Editorial, or Flat/Material | Scannable product cards, clear filters, fast cart/checkout |
+| **SaaS / AI Product** | Hero-Centric + Bento Grid | Minimalism, Bento UI, or Flat/Material | Clear value prop, feature tiles, low-friction signup CTA |
+| **Landing Page / Launch** | Hero-Centric + Z-Pattern | Minimalism, Neo-Brutalism, or Immersive 3D | Single conversion goal, strong above-the-fold hook |
+| **Dashboard / Admin / Analytics** | Fluid + Card / Bento Grid | Flat/Material or subtle Glassmorphism | High data density, clear hierarchy, legible states |
+| **Portfolio / Creative Agency** | Single-Page, Split-Screen, or Grid | Minimalism, Swiss Style, Neo-Brutalism, or 3D | Memorable personality, case-study visuals |
+| **Blog / News / Docs** | F-Pattern + Editorial / Multi-Column | Minimalism, Editorial, or Swiss Style | Reading comfort, typography, fast navigation/search |
+| **Luxury / Fashion / Hospitality** | Editorial + Fullscreen Hero | Minimalism, Editorial, or Wabi-Sabi | Whitespace, photography, refined serif/sans pairing |
+| **Gaming / Music / Event** | Single-Page or Split-Screen | Maximalism, Y2K / Cybercore, or Retro | High energy, motion, bold visual storytelling |
+| **Education / Community** | Card / Grid + F-Pattern | Claymorphism, Hand-Drawn, or Minimalism | Approachable tone, clear progress & navigation |
+
+## 5. Formal Hover & Micro-Interaction Standards
+
+Keep hover states **restrained, fast (`120–180ms ease-out`), and strictly tied to interactivity**—never use generic "AI slop" hover effects.
+
+| Element | Formal Hover Behavior | Avoid (AI Slop) |
+|---|---|---|
+| **Buttons (Primary / Secondary)** | Subtle background shade shift (5–10% darker/lighter) or crisp border contrast | Aggressive `scale(1.05+)`, rainbow gradients, neon glow |
+| **Text Links & Nav Items** | Crisp color contrast shift (`muted → foreground`) or clean underline (`text-underline-offset`) | Layout-shifting bolding, bouncy pills, slow sweeps |
+| **Clickable Cards** | Sharpen border color (`border-subtle → border-strong`), subtle surface tint, or `2–3px` arrow nudge | Scaling/lifting the entire card (`scale` / `-translate-y-2`) or heavy drop-shadows |
+| **Media / Product Thumbnails** | Gentle inner zoom (`scale(1.02–1.03)` inside `overflow: hidden`, `250ms ease-out`) with a still outer frame | Tilting, 3D flips, or blurred overlays hiding content |
+| **Table Rows, List Items & Icon Buttons** | Quiet surface tint (`bg-muted/50`) and icon/text contrast bump | Adding borders that shift row height/width |
+| **Form Inputs** | Subtle border-color darkening (kept distinct from `:focus-visible` ring) | Glows or size changes on hover |
+| **Non-Interactive Elements** | **No hover state** (headings, static badges, plain containers) | Fake interactivity on unclickable elements |
+
+## 6. Choosing & Guardrails
 
 1. **Pick one primary aesthetic** (and at most one subtle secondary influence) so the UI stays cohesive.
 2. **Match structure to content:** Pair the aesthetic with a layout that fits the user's actual task (e.g., Bento Grid + Minimalism for a SaaS overview; Editorial + F-Pattern for docs/articles).
