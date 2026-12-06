@@ -16,7 +16,7 @@ specs/  ──►  plans/  ──►  tasks/
 | Folder | Purpose |
 |---|---|
 | `.claude-plugin/plugin.json` | Plugin manifest |
-| `skills/` | `write-spec`, `write-plan`, `break-into-tasks` (one per stage), `parallel-agents-with-worktrees` |
+| `skills/` | `use-developer`, `brainstorming`, `write-spec`, `write-plan`, `break-into-tasks`, `executing-plans`, `requesting-code-review`, `parallel-agents-with-worktrees`, `writing-skills` |
 | `agents/` | `spec-writer`, `planner`, `task-runner` — subagents for each stage |
 | `hooks/` | Hook config (session start reminder of the workflow) |
 | `rules/` | Standing rules Claude follows in every stage |
