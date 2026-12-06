@@ -16,6 +16,11 @@ description: Ensure a fix or feature is actually working before claiming complet
 
 - Run the full relevant test suite, build, linter, or reproduction command **after** your final edit—never rely on earlier runs or assumptions.
 - **For web / UI / browser verification, always use `agent-browser`:**
+  - If `agent-browser` is not installed yet, install it first:
+    ```bash
+    pnpm add -g agent-browser
+    agent-browser install        # on Linux, use: agent-browser install --with-deps
+    ```
   - Open the running app or preview in a named session (`agent-browser --session <name> open <url>`), inspect interactive elements with `snapshot -i`, and exercise the real user flow.
   - Capture screenshots when visual layout, overlap, or rendered appearance matters.
   - Verify the actual outcome (e.g., saved record, updated UI state, confirmation page)—a successful click or filled input alone does not prove the action succeeded.
