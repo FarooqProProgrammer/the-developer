@@ -1,6 +1,6 @@
 ---
 name: parallel-agents-with-worktrees
-description: Run several agents at once, each in its own git worktree, on independent tasks from .developer/tasks/. Use when the developer asks to parallelize work, run tasks side by side, or use worktrees.
+description: Run several agents at once, each in its own git worktree, on independent tasks from tasks/. Use when the developer asks to parallelize work, run tasks side by side, or use worktrees.
 ---
 
 # Parallel agents with git worktrees
@@ -22,7 +22,7 @@ Do not use it when:
 
 ## 1. Pick the tasks
 
-1. Open `.developer/tasks/NNNN-<slug>.md`.
+1. Open `tasks/NNNN-<slug>.md`.
 2. List unchecked tasks whose dependencies are all done.
 3. For each, write down the files it will touch (from its `Files:` line and the plan).
 4. Keep only tasks whose file lists do not overlap. Run at most 3 or 4 at once.
@@ -63,13 +63,13 @@ which creates and cleans up the worktree for you). Give each agent:
 Example brief:
 
 > Work only in `../the-developer-wt/0001-T2` on branch `task/0001-T2-login-form`.
-> Task T2 from `.developer/tasks/0001-user-login.md`: build the login form.
+> Task T2 from `tasks/0001-user-login.md`: build the login form.
 > Files: `src/components/LoginForm.tsx`. Done when: `npm test LoginForm` passes.
-> Commit when done. Do not push, merge, or edit `.developer/tasks/`. Report the commit hash and test output.
+> Commit when done. Do not push, merge, or edit `tasks/`. Report the commit hash and test output.
 
 ## 4. Avoid conflicts while they run
 
-- Only the coordinating session (you) updates `.developer/tasks/`. Agents report back; you tick boxes.
+- Only the coordinating session (you) updates `tasks/`. Agents report back; you tick boxes.
 - If an agent finds it must edit a file another agent owns, it stops and reports instead.
 - Shared files (lockfiles, routes index, migrations, global config) belong to one task only.
   Do the others after it merges.
@@ -90,7 +90,7 @@ git merge --no-ff task/0001-T2-login-form
 
 3. If a merge conflicts, resolve it in the base branch, or rebase the task branch
    (`git -C <worktree> rebase main`) and re-run its check.
-4. Tick the task in `.developer/tasks/` with a one-line note.
+4. Tick the task in `tasks/` with a one-line note.
 
 Do not push or open a PR unless the developer asks.
 

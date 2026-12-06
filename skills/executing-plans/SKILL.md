@@ -16,20 +16,20 @@ Do **not** use when tasks are large, independent, and better served by `parallel
 
 ## 1. Load context
 
-1. Open `.developer/plans/NNNN-<slug>.md`. Stop and say so if its status is not `approved`.
-2. Read `.developer/rules/workflow.md` and `.developer/rules/coding-standards.md`.
-3. Open `.developer/tasks/NNNN-<slug>.md` if it exists; otherwise follow the steps and affected files in the plan directly.
+1. Open `plans/NNNN-<slug>.md`. Stop and say so if its status is not `approved`.
+2. Read `rules/workflow.md` and `rules/coding-standards.md`.
+3. Open `tasks/NNNN-<slug>.md` if it exists; otherwise follow the steps and affected files in the plan directly.
 
 ## 2. Execute inline in order
 
 - Implement each step/task sequentially in the current context, making the smallest clean change that satisfies it.
 - Keep the project in a working state as you go and run relevant checks after each logical step.
-- If a `.developer/tasks/NNNN-<slug>.md` file exists, tick off each task checkbox with a one-line note as it completes.
+- If a `tasks/NNNN-<slug>.md` file exists, tick off each task checkbox with a one-line note as it completes.
 - If you hit a surprise where the code disagrees with the plan, stop and update the plan first (per `workflow.md`) before continuing.
 
 ## 3. One final review
 
 Once all steps are implemented:
 1. Run all tests and verification checks required by the plan and spec acceptance criteria.
-2. Perform a single end-to-end review of the full diff (using `requesting-code-review`) against the approved plan and `.developer/rules/`.
+2. Perform a single end-to-end review of the full diff (using `requesting-code-review`) against the approved plan and `rules/`.
 3. Fix any critical issues before reporting completion to the developer.

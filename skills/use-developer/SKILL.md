@@ -1,17 +1,17 @@
 ---
 name: use-developer
-description: Smart entry point for the .developer workflow. Automatically inspects the request, root .md docs, and .developer/ state to pick the right mode (direct code, brainstorming, write-spec, write-plan, break-into-tasks, task-runner, or parallel worktrees).
+description: Smart entry point for the developer workflow. Automatically inspects the request, root .md docs, and specs/plans/tasks state to pick the right mode (direct code, brainstorming, write-spec, write-plan, break-into-tasks, task-runner, or parallel worktrees).
 ---
 
 # Use Developer
 
-Intelligently route any request to the right `.developer` mode instead of guessing or forcing unnecessary ceremony.
+Intelligently route any request to the right `developer` mode instead of guessing or forcing unnecessary ceremony.
 
 ## 1. Read context first
 
-1. Read `.developer/rules/workflow.md` and `.developer/rules/coding-standards.md`.
+1. Read `rules/workflow.md` and `rules/coding-standards.md`.
 2. Check project root `.md` source-of-truth files (e.g., `README.md`, `AGENTS.md`, `CLAUDE.md`) for constraints and conventions.
-3. Scan `.developer/specs/`, `.developer/plans/`, and `.developer/tasks/` to see if work for this feature already exists.
+3. Scan `specs/`, `plans/`, and `tasks/` to see if work for this feature already exists.
 
 ## 2. Pick the mode
 

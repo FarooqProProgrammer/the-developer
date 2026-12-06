@@ -1,20 +1,20 @@
 ---
 name: writing-skills
-description: Create or refine skills in .developer/skills/ following best practices, including trigger design and testing methodology. Use when the developer asks to create, improve, or test a skill.
+description: Create or refine skills in skills/ following best practices, including trigger design and testing methodology. Use when the developer asks to create, improve, or test a skill.
 ---
 
 # Writing skills
 
-Create concise, reliable skills in `.developer/skills/<name>/SKILL.md` and verify them before shipping.
+Create concise, reliable skills in `skills/<name>/SKILL.md` and verify them before shipping.
 
 ## 1. Check fit and avoid overlap
 
-1. List `.developer/skills/` and read `.developer/README.md`.
+1. List `skills/` and read `README.md`.
 2. Confirm the new skill doesn't duplicate an existing one, and define its exact boundary (what it owns vs. what neighboring skills own).
 
 ## 2. Author `SKILL.md`
 
-Create `.developer/skills/<kebab-case-name>/SKILL.md`:
+Create `skills/<kebab-case-name>/SKILL.md`:
 
 - **Frontmatter:**
   - `name`: exact kebab-case match with the folder name.
@@ -39,4 +39,4 @@ Verify the skill before considering it done:
 
 ## 4. Register it
 
-Add the skill name to the `skills/` row in `.developer/README.md`.
+Add the skill name to the `skills/` row in `README.md`.

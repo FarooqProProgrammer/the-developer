@@ -9,8 +9,8 @@ Run between tasks (after `task-runner` finishes a task and before starting the n
 
 ## 1. Gather context
 
-1. Open the active `.developer/plans/NNNN-<slug>.md` and `.developer/tasks/NNNN-<slug>.md`.
-2. Read `.developer/rules/coding-standards.md` and `.developer/rules/workflow.md`.
+1. Open the active `plans/NNNN-<slug>.md` and `tasks/NNNN-<slug>.md`.
+2. Read `rules/coding-standards.md` and `rules/workflow.md`.
 3. Inspect the changes made for the completed task (`git diff` or the latest commit).
 
 ## 2. Review against the plan
@@ -19,7 +19,7 @@ Check four areas:
 - **Plan alignment:** Does the change match the plan's approach and affected files? Flag any unapproved divergence or scope creep.
 - **Correctness & safety:** Logic bugs, unhandled errors, security risks, or regressions.
 - **Verification:** Did the task's `"Done when"` check actually run and pass? Are key edge cases tested?
-- **Standards:** Does it follow `.developer/rules/coding-standards.md` and existing codebase conventions?
+- **Standards:** Does it follow `rules/coding-standards.md` and existing codebase conventions?
 
 ## 3. Report issues by severity
 
