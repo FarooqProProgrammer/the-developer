@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"developer workflow: specs -> plans -> tasks. See .developer/README.md and .developer/rules/ before starting work.\""
+          }
+        ]
+      }
+    ]
+  }
+}
