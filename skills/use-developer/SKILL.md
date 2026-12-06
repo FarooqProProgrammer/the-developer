@@ -44,6 +44,7 @@ Intelligently route any request to the right `developer` skill or agent instead 
 - `brand-guidelines` — Apply official brand colors and typography.
 - `design-design-critique` — Structured critique of usability, visual hierarchy, consistency, and accessibility.
 - `design-accessibility-review` — Audit designs/pages for WCAG 2.1 AA compliance.
+- `web-design-styles` — Reference catalog of responsive types, structural layouts, and visual/aesthetic styles.
 
 *(For general frontend builds, also ensure `frontend-design` is installed; use `find-skills` to discover additional external skills.)*
 
@@ -69,5 +70,5 @@ Intelligently route any request to the right `developer` skill or agent instead 
 
 - **Announce the mode first** in one short line (e.g., *"Mode: Auto/Direct — small single-file bug"* or *"Mode: write-plan — spec 0002 is approved"*) before starting.
 - **Respect approval gates:** Never mark a spec or plan `approved` yourself, never skip `spec → plan → tasks → prototype` for non-trivial work unless the developer explicitly asks to bypass, and **always verify before approve**.
-- **Combine domain skills automatically:** When executing UI/React/diagram/doc work, pull in the relevant specialist skills (`shadcn`, `vercel-react-best-practices`, `design-design-critique`, `design-accessibility-review`, `brand-guidelines`, `diagram-design`, `convert-document-to-md`) alongside the active workflow stage.
+- **Combine domain skills automatically:** When executing UI/React/diagram/doc work, pull in the relevant specialist skills (`web-design-styles`, `shadcn`, `vercel-react-best-practices`, `design-design-critique`, `design-accessibility-review`, `brand-guidelines`, `diagram-design`, `convert-document-to-md`) alongside the active workflow stage.
 - **If in doubt between Auto and Spec:** default to `brainstorming` or `write-spec` when requirements, edge cases, or file impact are uncertain.
