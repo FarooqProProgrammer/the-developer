@@ -16,7 +16,7 @@ specs/  ──►  plans/  ──►  tasks/
 | Folder | Purpose |
 |---|---|
 | `.claude-plugin/plugin.json` | Plugin manifest |
-| `skills/` | `use-developer`, `brainstorming`, `grill-me`, `prototype`, `write-spec`, `write-plan`, `break-into-tasks`, `executing-plans`, `requesting-code-review`, `verification-before-completion`, `parallel-agents-with-worktrees`, `writing-skills`, `convert-document-to-md` |
+| `skills/` | `use-developer`, `brainstorming`, `grill-me`, `prototype`, `write-spec`, `write-plan`, `break-into-tasks`, `executing-plans`, `requesting-code-review`, `verification-before-completion`, `parallel-agents-with-worktrees`, `writing-skills`, `convert-document-to-md`, `diagram-design` |
 | `agents/` | `spec-writer`, `planner`, `task-runner` — subagents for each stage |
 | `hooks/` | Hook config (session start reminder of the workflow) |
 | `rules/` | Standing rules Claude follows in every stage |
@@ -40,3 +40,11 @@ tasks/0001-user-login.md
 4. "Run the next task" → `task-runner` agent picks the first unchecked task, implements it, ticks it off.
 
 A stage only starts once the previous document is marked `approved` (see `rules/workflow.md`).
+
+## Frontend work
+
+Always install the `frontend-design` skill when building frontend interfaces:
+
+```bash
+npx skills add https://github.com/anthropics/skills --skill frontend-design
+```
