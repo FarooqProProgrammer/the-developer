@@ -21,6 +21,7 @@ Intelligently route any request to the right `developer` skill or agent instead 
 - `writing-skills` — Create or refine skills in `skills/` with best practices and testing methodology.
 - `diagram-design` — Create, inspect, and export architecture/flow diagrams.
 - `prompt-polish` (agent: `prompt-polisher`, model: Claude Haiku 5.5) — Rewrite a raw/casual prompt into a professional task brief (hook auto-runs the agent via `claude -p` on submit).
+- `find-skills` — Discover and install skills from the open ecosystem when the user asks “is there a skill for X?” or wants new capabilities.
 
 ### Ideation & Decision Resolution
 - `brainstorming` — Explore rough ideas, weigh 2–3 approaches, and align with root `.md` docs before writing a spec.
@@ -68,6 +69,7 @@ Intelligently route any request to the right `developer` skill or agent instead 
 |---|---|---|
 | Trivial, unambiguous fix (typo, 1-line bug, small copy/config tweak) | **Auto / Direct** | Implement directly + `verification-before-completion` (say so per `workflow.md`) |
 | Raw/casual prompt needs a professional rewrite first | **Prompt polish** | `prompt-polisher` + `prompt-polish` (Haiku 5.5) |
+| Looking for an installable skill / “is there a skill for X?” | **Find skills** | `find-skills` |
 | Initialize repo context / `AGENTS.md` / Graphify | **Init** | `init` |
 | Vague idea, open-ended exploration, or competing approaches | **Brainstorm** | `brainstorming` |
 | Idea, spec, or plan needs deep questioning to resolve edge cases | **Grill** | `grill-me` |
