@@ -18,9 +18,9 @@ specs/  ──►  plans/  ──►  tasks/
 | `.cursor-plugin/plugin.json` | Cursor plugin manifest |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest |
 | `plugin.json` | Antigravity plugin manifest |
-| `skills/` | `init`, `use-developer`, `brainstorming`, `grill-me`, `prototype`, `write-spec`, `write-plan`, `break-into-tasks`, `executing-plans`, `requesting-code-review`, `verification-before-completion`, `parallel-agents-with-worktrees`, `writing-skills`, `convert-document-to-md`, `diagram-design`, `brand-guidelines`, `design-design-critique`, `design-accessibility-review`, `web-design-styles`, `shadcn`, `vercel-react-best-practices` |
+| `skills/` | … + `seo-audit`, `ai-seo`, `programmatic-seo`, `schema`, `seo` (Addy Osmani), `design-taste-frontend`, `responsive-design`, `responsiveness-check`, … |
 | `agents/` | One agent per workflow stage/skill — see list below |
-| `hooks/` | Hook configs (`hooks.json` for Claude, `hooks-cursor.json` for Cursor) |
+| `hooks/` | Hook configs (`hooks.json` for Claude, `hooks-cursor.json` for Cursor) — includes Haiku prompt-polish on submit |
 | `rules/` | Standing rules (`.md` for Claude, `.mdc` for Cursor) |
 | `specs/`, `plans/`, `tasks/` | The working documents, each with a `_template.md` |
 
@@ -44,6 +44,8 @@ specs/  ──►  plans/  ──►  tasks/
 | `plan-executor` | `executing-plans` | Execute a full plan inline |
 | `code-reviewer` | `requesting-code-review` | Review against plan/rules |
 | `verifier` | `verification-before-completion` | Prove it works before done |
+| `frontend` | `design-taste-frontend` + `responsive-design` (+ `shadcn`, …) | Production frontend UI implementation |
+| `responsive-checker` | `responsiveness-check` | Viewport / breakpoint layout QA |
 | `prototyper` | `prototype` | Throwaway design/logic prototype |
 | `repo-initializer` | `init` | Generate root `AGENTS.md` |
 | `parallel-worktree-runner` | `parallel-agents-with-worktrees` | Parallel tasks in worktrees |
@@ -56,6 +58,9 @@ specs/  ──►  plans/  ──►  tasks/
 | `web-design-stylist` | `web-design-styles` | UI style direction |
 | `shadcn-specialist` | `shadcn` | shadcn/ui workflows |
 | `react-performance` | `vercel-react-best-practices` | React/Next performance |
+| `seo` | `seo-audit`, `ai-seo`, `programmatic-seo`, `schema`, `seo` | SEO routing & implementation |
+| `seo-auditor` | `seo-audit` | Technical / on-page SEO audits |
+| `prompt-polisher` | `prompt-polish` (Haiku 5.5) | Raw prompt → professional prompt |
 
 ## Naming
 
@@ -78,9 +83,13 @@ A stage only starts once the previous document is marked `approved` (see `rules/
 
 ## Frontend work
 
-Always install the `frontend-design` skill when building frontend interfaces:
+The `frontend` agent always loads `design-taste-frontend` and applies `responsive-design` + `responsiveness-check`. Useful installs:
 
 ```bash
+npx skills add Leonxlnx/taste-skill
+npx skills add https://github.com/wshobson/agents --skill responsive-design
+npx skills add https://github.com/jezweb/claude-skills --skill responsiveness-check
+npx skills add https://github.com/pbakaus/impeccable --skill impeccable
 npx skills add https://github.com/anthropics/skills --skill frontend-design
 ```
 

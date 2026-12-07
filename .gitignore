@@ -1,0 +1,5 @@
+.agents/
+.taste-skill/
+.prompt-polish/
+# Large vendor skill — install via: npx skills add Leonxlnx/taste-skill
+skills/design-taste-frontend/

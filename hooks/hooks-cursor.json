@@ -5,6 +5,12 @@
       {
         "command": "echo developer workflow: specs -> plans -> tasks. See README.md and rules/ before starting work."
       }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node ./hooks/scripts/prompt-polish.mjs",
+        "timeout": 20
+      }
     ]
   }
 }

@@ -20,6 +20,7 @@ Intelligently route any request to the right `developer` skill or agent instead 
 - `convert-document-to-md` — Convert external docs (PDF, DOCX, PPTX, XLSX, HTML, RTF) into clean Markdown.
 - `writing-skills` — Create or refine skills in `skills/` with best practices and testing methodology.
 - `diagram-design` — Create, inspect, and export architecture/flow diagrams.
+- `prompt-polish` (agent: `prompt-polisher`, model: Claude Haiku 5.5) — Rewrite a raw/casual prompt into a professional task brief (hook auto-runs the agent via `claude -p` on submit).
 
 ### Ideation & Decision Resolution
 - `brainstorming` — Explore rough ideas, weigh 2–3 approaches, and align with root `.md` docs before writing a spec.
@@ -39,12 +40,25 @@ Intelligently route any request to the right `developer` skill or agent instead 
 - `verification-before-completion` — **Always verify before approve**: run fresh checks (and `agent-browser` for web/UI) before marking done or asking for approval.
 
 ### Frontend, Design & UI
+- `frontend` (agent) — Production frontend UI implementation (pages, components, layouts); always loads `design-taste-frontend` first, then responsive + other skills below as needed.
+- `design-taste-frontend` — Anti-slop taste skill (Leonxlnx/taste-skill): layout, copy voice, moments, real visuals, browser finish gate.
+- `responsive-design` — Mobile-first layouts, container queries, fluid type/spacing, Grid/Flexbox breakpoints.
+- `responsiveness-check` (agent: `responsive-checker`) — Viewport sweep + screenshots to catch layout breaks before done.
 - `shadcn` — Build and customize UI with shadcn/ui components, CLI, and registries.
 - `vercel-react-best-practices` — Apply Vercel's React/Next.js performance optimization rules.
 - `brand-guidelines` — Apply official brand colors and typography.
 - `design-design-critique` — Structured critique of usability, visual hierarchy, consistency, and accessibility.
 - `design-accessibility-review` — Audit designs/pages for WCAG 2.1 AA compliance.
 - `web-design-styles` — Reference catalog of responsive types, structural layouts, and visual/aesthetic styles.
+- `impeccable` — Optional design craft / anti-slop polish (pbakaus/impeccable).
+
+### SEO & Discoverability
+- `seo` (agent) — Routes SEO work across the skills below.
+- `seo-audit` (agent: `seo-auditor`) — Technical/on-page SEO audit (highest-install SEO skill).
+- `ai-seo` — AEO/GEO: get cited in ChatGPT, Perplexity, AI Overviews.
+- `programmatic-seo` — Templated SEO pages at scale.
+- `schema` — Structured data / JSON-LD.
+- `seo` (skill, Addy Osmani) — Engineering SEO: meta, sitemaps, structured data in code.
 
 *(For general frontend builds, also ensure `frontend-design` is installed; use `find-skills` to discover additional external skills.)*
 
@@ -53,6 +67,7 @@ Intelligently route any request to the right `developer` skill or agent instead 
 | Signal | Chosen Mode | Skill / Agent |
 |---|---|---|
 | Trivial, unambiguous fix (typo, 1-line bug, small copy/config tweak) | **Auto / Direct** | Implement directly + `verification-before-completion` (say so per `workflow.md`) |
+| Raw/casual prompt needs a professional rewrite first | **Prompt polish** | `prompt-polisher` + `prompt-polish` (Haiku 5.5) |
 | Initialize repo context / `AGENTS.md` / Graphify | **Init** | `init` |
 | Vague idea, open-ended exploration, or competing approaches | **Brainstorm** | `brainstorming` |
 | Idea, spec, or plan needs deep questioning to resolve edge cases | **Grill** | `grill-me` |
@@ -60,6 +75,13 @@ Intelligently route any request to the right `developer` skill or agent instead 
 | Existing spec is `status: approved`, no plan yet | **Plan** | `write-plan` |
 | Existing plan is `status: approved`, no tasks yet | **Tasks** | `break-into-tasks` |
 | Need throwaway code to test logic/state or explore UI variants (or next stage after tasks) | **Prototype** | `prototype` |
+| Production UI/page/component work (not throwaway) | **Frontend** | `frontend` agent + `design-taste-frontend` + `responsive-design` (+ `web-design-styles` / `shadcn` / `vercel-react-best-practices` as needed) |
+| Page looks generic / templated / "AI-made" | **Frontend polish** | `frontend` agent + `design-taste-frontend` |
+| Check mobile / breakpoints / viewport layout | **Responsive QA** | `responsive-checker` + `responsiveness-check` |
+| SEO audit / traffic drop / won't rank / indexing | **SEO audit** | `seo-auditor` + `seo-audit` |
+| AI citations / AEO / GEO / llms.txt | **AI SEO** | `seo` agent + `ai-seo` |
+| Schema / JSON-LD | **Schema** | `seo` agent + `schema` |
+| Programmatic SEO pages | **Programmatic SEO** | `seo` agent + `programmatic-seo` |
 | Existing `approved` plan is small/coupled enough for one-context execution | **Execute inline** | `executing-plans` |
 | Existing tasks with 1 next task (or dependent tasks) | **Execute** | `task-runner` + `requesting-code-review` between tasks |
 | Existing tasks with 2+ independent unchecked tasks on disjoint files | **Parallel** | `parallel-agents-with-worktrees` |
