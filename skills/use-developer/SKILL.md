@@ -36,7 +36,7 @@ Intelligently route any request to the right `developer` skill or agent instead 
 ### Execution & Quality Gates
 - `executing-plans` — Execute an `approved` plan inline in one context with one final review.
 - `task-runner` (agent) — Implement one task at a time from `tasks/`, verify its `"Done when"` check, and tick it off.
-- `parallel-agents-with-worktrees` — Run 2+ independent tasks on disjoint files side by side in separate git worktrees.
+- `parallel-agents-with-worktrees` (agent: `parallel-worktree-runner`) — Run Wave-based parallel tasks (2+ independent tasks on disjoint files) side by side in isolated git worktrees, then audit, merge sequentially, and run post-wave integration checks.
 - `requesting-code-review` — Activate between tasks; review diff against the plan by severity (critical issues block progress).
 - `verification-before-completion` — **Always verify before approve**: run fresh checks (and `agent-browser` for web/UI) before marking done or asking for approval.
 
@@ -67,13 +67,12 @@ Intelligently route any request to the right `developer` skill or agent instead 
 
 | Signal | Chosen Mode | Skill / Agent |
 |---|---|---|
-| Trivial, unambiguous fix (typo, 1-line bug, small copy/config tweak) | **Auto / Direct** | Implement directly + `verification-before-completion` (say so per `workflow.md`) |
+| New request or prompt with no spec yet (default for **every** request) | **Spec** | `write-spec` |
 | Raw/casual prompt needs a professional rewrite first | **Prompt polish** | `prompt-polisher` + `prompt-polish` (Haiku 5.5) |
 | Looking for an installable skill / “is there a skill for X?” | **Find skills** | `find-skills` |
 | Initialize repo context / `AGENTS.md` / Graphify | **Init** | `init` |
 | Vague idea, open-ended exploration, or competing approaches | **Brainstorm** | `brainstorming` |
 | Idea, spec, or plan needs deep questioning to resolve edge cases | **Grill** | `grill-me` |
-| Non-trivial new feature or multi-file change with no spec yet | **Spec** | `write-spec` |
 | Existing spec is `status: approved`, no plan yet | **Plan** | `write-plan` |
 | Existing plan is `status: approved`, no tasks yet | **Tasks** | `break-into-tasks` |
 | Need throwaway code to test logic/state or explore UI variants (or next stage after tasks) | **Prototype** | `prototype` |
@@ -86,13 +85,14 @@ Intelligently route any request to the right `developer` skill or agent instead 
 | Programmatic SEO pages | **Programmatic SEO** | `seo` agent + `programmatic-seo` |
 | Existing `approved` plan is small/coupled enough for one-context execution | **Execute inline** | `executing-plans` |
 | Existing tasks with 1 next task (or dependent tasks) | **Execute** | `task-runner` + `requesting-code-review` between tasks |
-| Existing tasks with 2+ independent unchecked tasks on disjoint files | **Parallel** | `parallel-agents-with-worktrees` |
+| Existing tasks with 2+ independent unchecked tasks on disjoint files | **Parallel Waves** | `parallel-worktree-runner` + `parallel-agents-with-worktrees` |
+| Multiple independent checks needed (e.g., code review + responsive QA + SEO audit) | **Parallel QA** | Fan out read-only/QA agents (`code-reviewer`, `responsive-checker`, `seo-auditor`) in parallel, then consolidate |
 | Finished a task, plan, or fix | **Verify** | `verification-before-completion` (always verify before approve) |
 | Existing spec or plan is still `status: draft` | **Wait for approval** | Ask developer to review and approve before advancing |
 
 ## 4. Rules
 
-- **Announce the mode first** in one short line (e.g., *"Mode: Auto/Direct — small single-file bug"* or *"Mode: write-plan — spec 0002 is approved"*) before starting.
-- **Respect approval gates:** Never mark a spec or plan `approved` yourself, never skip `spec → plan → tasks → prototype` for non-trivial work unless the developer explicitly asks to bypass, and **always verify before approve**.
+- **Announce the mode first** in one short line (e.g., *"Mode: write-spec — new request"* or *"Mode: write-plan — spec 0002 is approved"*) before starting.
+- **Always use a spec first:** Every request or prompt that asks to build, change, or fix anything **must** start with a spec (`write-spec`) unless an `approved` spec for it already exists or the developer explicitly says to skip the spec.
+- **Respect approval gates:** Never mark a spec or plan `approved` yourself, never skip `spec → plan → tasks → prototype` unless the developer explicitly asks to bypass, and **always verify before approve**.
 - **Combine domain skills automatically:** When executing UI/React/diagram/doc work, pull in the relevant specialist skills (`web-design-styles`, `shadcn`, `vercel-react-best-practices`, `design-design-critique`, `design-accessibility-review`, `brand-guidelines`, `diagram-design`, `convert-document-to-md`) alongside the active workflow stage.
-- **If in doubt between Auto and Spec:** default to `brainstorming` or `write-spec` when requirements, edge cases, or file impact are uncertain.

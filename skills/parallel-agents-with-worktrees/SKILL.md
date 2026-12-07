@@ -1,36 +1,38 @@
 ---
 name: parallel-agents-with-worktrees
-description: Run several agents at once, each in its own git worktree, on independent tasks from tasks/. Use when the developer asks to parallelize work, run tasks side by side, or use worktrees.
+description: Run several agents at once in isolated git worktrees using Wave-based scheduling, strict file ownership, diff audits, and post-wave integration checks. Use when the developer asks to parallelize work, run tasks side by side, or when tasks/ has 2+ unblocked tasks on disjoint files.
 ---
 
-# Parallel agents with git worktrees
+# Parallel agents with git worktrees (Wave workflow)
 
-Each agent gets its own git worktree: a separate folder with its own branch, sharing one repository.
-Agents can then edit, build and test at the same time without touching each other's files.
+Run independent tasks side by side in isolated git worktrees so agents can edit, build, and test simultaneously without conflicts.
 
 ## When to use it
 
 Use it when:
-- An approved task file has 2 or more tasks with no dependency between them.
-- The tasks touch different files or modules.
-- Each task can be verified on its own (its "Done when" check does not need the others).
+- An approved task file (`tasks/NNNN-<slug>.md`) has 2 or more unchecked tasks whose `Depends on:` tasks are all done.
+- Their `Files:` lists **do not overlap**.
+- Each task can be verified on its own (`Done when:` does not require the other parallel tasks).
 
-Do not use it when:
-- Tasks depend on each other (`Depends on:` points at an unfinished task). Run those in order.
-- Two tasks edit the same file, shared config, lockfile, or database migration.
-- There is only one task, or the work is small enough to do faster in sequence.
+Do **not** use it when:
+- Tasks depend on an unfinished task (`Depends on:`). Run foundation tasks first.
+- Two tasks edit the same file, shared barrel/index, route table, lockfile, or database migration.
+- Only 1 task is ready, or the overhead of worktree setup exceeds the task size.
 
-## 1. Pick the tasks
+## 1. Plan the wave & freeze contracts
 
-1. Open `tasks/NNNN-<slug>.md`.
-2. List unchecked tasks whose dependencies are all done.
-3. For each, write down the files it will touch (from its `Files:` line and the plan).
-4. Keep only tasks whose file lists do not overlap. Run at most 3 or 4 at once.
-5. Tell the developer which tasks will run in parallel and which wait, before starting.
+1. Open `tasks/NNNN-<slug>.md` and `plans/NNNN-<slug>.md`.
+2. Collect all unchecked tasks whose `Depends on:` are satisfied (current **Wave**).
+3. Check `Files:` for every candidate task:
+   - Ensure zero file overlap between tasks in the same wave.
+   - Reserve shared files (`tasks/`, `AGENTS.md`, lockfiles, barrel `index.*`, route tables, global config) for the coordinator or a post-wave integration task—never assign them to two parallel workers.
+   - If multiple tasks share new types/interfaces/APIs, ensure the foundation task defining those contracts is already merged before spawning the wave.
+4. Cap concurrency at **3–4 workers per wave** (for bigger waves, split into sub-waves).
+5. Announce the wave plan to the developer before spawning: which tasks run in this wave, their branches/worktrees, and which tasks wait for the next wave.
 
-## 2. Create one worktree per task
+## 2. Create isolated worktrees
 
-Start from a clean, up to date base branch:
+Start from a clean, up-to-date base branch:
 
 ```bash
 git status            # must be clean
@@ -39,76 +41,87 @@ git pull
 ```
 
 Naming: branch `task/NNNN-T<n>-<short-name>`, folder `../<repo>-wt/NNNN-T<n>`
-(outside the repo, so worktrees never nest or get committed).
+(outside the repo so worktrees never nest or get committed).
 
 ```bash
-git worktree add -b task/0001-T2-login-form ../the-developer-wt/0001-T2 main
-git worktree add -b task/0001-T3-session-api ../the-developer-wt/0001-T3 main
+git worktree add -b task/0001-T2-login-form ../<repo>-wt/0001-T2 main
+git worktree add -b task/0001-T3-session-api ../<repo>-wt/0001-T3 main
 git worktree list
 ```
 
-Install dependencies inside each worktree if the project needs it (for example `npm install`).
-Do not copy `.env` or secrets between folders unless the developer says to.
+Environment isolation:
+- Install dependencies inside each worktree if needed (e.g., `npm ci` / `pnpm install` / `uv sync`).
+- Do **not** copy `.env` or secrets between folders unless the developer explicitly says to.
+- Assign unique ports, local DB names/schemas, and `agent-browser --session NNNN-T<n>` names so parallel tests never collide.
 
-## 3. Brief each agent
+## 3. Dispatch workers with a strict brief
 
-Start one `task-runner` agent per worktree (or use the Agent tool with `isolation: "worktree"`,
-which creates and cleans up the worktree for you). Give each agent:
+Spawn one `task-runner` agent per worktree in **Parallel / Worktree Mode** (or use the Agent tool with `isolation: "worktree"`). Include all five items in every brief:
 
-- The worktree path it must work in, and that it must not edit files outside it.
-- Exactly one task: its ID, title, files, and "Done when" check, copied from the task file.
-- The linked plan section for context.
-- That it must commit on its own branch when done, and must not push, merge, or edit the shared task file.
+1. **Worktree & branch:** Exact worktree path and branch name; never touch files outside it.
+2. **Single task:** Task ID, title, `Files:` allowlist, and `"Done when"` check from `tasks/`.
+3. **Plan context:** The relevant section/decisions from `plans/NNNN-<slug>.md`.
+4. **Scope & conflict fence:**
+   - Edit **only** files in your `Files:` allowlist (plus new test files scoped to your task).
+   - **Never** edit `tasks/`, `AGENTS.md`, lockfiles, or another task's files.
+   - If you discover you must edit a file outside your allowlist or the code disagrees with the plan, **stop immediately and report**—do not improvise across boundaries.
+   - Commit on your `task/...` branch when done; do not push or merge.
+5. **Required return format:** Ask each worker to return:
+   - `Task ID` & `Branch` & `Commit Hash`
+   - `Files Changed`
+   - `Verification` (exact command run + observed pass/fail output)
+   - `Notes / Drift` (any blockers, assumptions, or follow-ups for integration)
 
 Example brief:
 
-> Work only in `../the-developer-wt/0001-T2` on branch `task/0001-T2-login-form`.
+> Work only in `../<repo>-wt/0001-T2` on branch `task/0001-T2-login-form` (Worktree Mode).
 > Task T2 from `tasks/0001-user-login.md`: build the login form.
-> Files: `src/components/LoginForm.tsx`. Done when: `npm test LoginForm` passes.
-> Commit when done. Do not push, merge, or edit `tasks/`. Report the commit hash and test output.
+> Files allowlist: `src/components/LoginForm.tsx`, `src/components/LoginForm.test.tsx`.
+> Done when: `npm test LoginForm` passes.
+> Do NOT edit `tasks/`, `AGENTS.md`, or any file outside your allowlist; stop and report if needed.
+> Commit on your branch when done (do not push or merge). Return: Task ID, Branch, Commit Hash, Files Changed, Verification output, and Notes.
 
-## 4. Avoid conflicts while they run
+## 4. Diff audit & sequential merge queue
 
-- Only the coordinating session (you) updates `tasks/`. Agents report back; you tick boxes.
-- If an agent finds it must edit a file another agent owns, it stops and reports instead.
-- Shared files (lockfiles, routes index, migrations, global config) belong to one task only.
-  Do the others after it merges.
-- Ports and local databases: give each worktree its own port or DB name if they run servers.
+When workers finish:
 
-## 5. Review and merge
-
-When an agent reports done:
-
-1. Check its "Done when" output and look at the diff: `git -C ../the-developer-wt/0001-T2 diff main`.
-2. Merge one branch at a time into the base branch, running the tests after each:
-
-```bash
-git switch main
-git merge --no-ff task/0001-T2-login-form
-# run tests
-```
-
-3. If a merge conflicts, resolve it in the base branch, or rebase the task branch
-   (`git -C <worktree> rebase main`) and re-run its check.
-4. Tick the task in `tasks/` with a one-line note.
+1. **Scope & evidence audit (before merging):**
+   - Check each worker's `"Done when"` output is fresh and passing.
+   - Inspect changed files: `git diff --stat main..task/0001-T2-login-form` and `git -C ../<repo>-wt/0001-T2 diff main`.
+   - Reject or fix any out-of-scope edits before merging.
+2. **Merge one branch at a time into the base branch:**
+   ```bash
+   git switch main
+   git merge --no-ff task/0001-T2-login-form
+   ```
+   - Run the task check (or quick smoke test) after each merge.
+   - If a later branch conflicts, rebase it onto the updated base (`git -C ../<repo>-wt/0001-T3 rebase main`), re-run its `"Done when"` check, and then merge `--no-ff`.
+3. **Post-wave integration gate (mandatory):**
+   - Once the entire wave is merged, run the **full relevant test suite / build / lint** (and `agent-browser` if UI changed) to catch cross-module integration issues that individual branches couldn't see.
+   - Run `requesting-code-review` on the combined wave diff if non-trivial.
+4. **Coordinator-only state updates (once per wave):**
+   - Tick all completed wave tasks in `tasks/NNNN-<slug>.md` with one-line notes + commit hashes.
+   - Update `AGENTS.md` (if present) once for any added/moved/deleted files across the wave.
 
 Do not push or open a PR unless the developer asks.
 
-## 6. Clean up
+## 5. Clean up & advance to next wave
 
-```bash
-git worktree remove ../the-developer-wt/0001-T2
-git branch -d task/0001-T2-login-form     # only after it is merged
-git worktree prune
-```
-
-Never delete a worktree or branch that has unmerged commits without asking the developer.
+1. Remove merged worktrees and delete merged task branches:
+   ```bash
+   git worktree remove ../<repo>-wt/0001-T2
+   git branch -d task/0001-T2-login-form     # only after it is merged
+   git worktree prune
+   ```
+   Never delete a worktree or branch with unmerged commits without asking the developer.
+2. Re-check `tasks/NNNN-<slug>.md` for newly unblocked tasks and repeat from Step 1 for the next wave (or run the final integration task).
 
 ## Checklist
 
-- [ ] Tasks are independent and their files do not overlap
-- [ ] Base branch clean and up to date
-- [ ] One worktree + branch per task, named `task/NNNN-T<n>-...`
-- [ ] Each agent briefed with one task, its folder, and its limits
-- [ ] Merged one at a time with tests passing
-- [ ] Task file updated, worktrees removed, merged branches deleted
+- [ ] Wave tasks have satisfied `Depends on:` and strictly disjoint `Files:`
+- [ ] Shared contracts/migrations landed before the wave; shared files reserved for coordinator/integration
+- [ ] Base branch clean and up to date; worktrees created outside repo (`../<repo>-wt/...`)
+- [ ] Each worker briefed with Worktree Mode, `Files:` allowlist, no `tasks/`/`AGENTS.md` edits, and structured report
+- [ ] Diff-audited and merged one branch at a time (`--no-ff`)
+- [ ] Full post-wave integration tests + review passed before updating `tasks/` and `AGENTS.md`
+- [ ] Worktrees removed, merged branches deleted, `git worktree prune` run
