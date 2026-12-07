@@ -1,7 +1,7 @@
 {
   "name": "developer",
   "version": "0.1.0",
-  "description": "Spec -> Plan -> Tasks -> Prototype workflow, skills, rules, and agents for Antigravity and Claude.",
+  "description": "Spec -> Plan -> Tasks -> Prototype workflow, skills, rules, and agents for Cursor, Antigravity, and Claude.",
   "author": "Muhammad",
   "skills": "./skills",
   "hooks": "./hooks/hooks.json",

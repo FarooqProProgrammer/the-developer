@@ -1,11 +1,14 @@
 # Hooks
 
-`hooks.json` is loaded by the plugin manifest.
+| File | Platform |
+|---|---|
+| `hooks.json` | Claude / Antigravity (`SessionStart`) |
+| `hooks-cursor.json` | Cursor (`.cursor-plugin` → `sessionStart`) |
 
 Current hooks:
-- **SessionStart**: reminds Claude of the spec → plan → tasks workflow.
+- **Session start**: reminds the agent of the spec → plan → tasks workflow.
 
 Ideas to add later:
-- `PostToolUse` on `Edit|Write`: run the formatter or linter on changed files.
-- `Stop`: remind Claude to tick off the finished task in `tasks/`.
-- `PreToolUse` on `Bash`: block dangerous commands (force push, `rm -rf`).
+- After file edit: run the formatter or linter on changed files.
+- Session / stop: remind the agent to tick off the finished task in `tasks/`.
+- Before shell: block dangerous commands (force push, `rm -rf`).

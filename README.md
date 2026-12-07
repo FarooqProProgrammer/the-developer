@@ -1,6 +1,6 @@
 # developer — AI developer workflow plugin
 
-A Claude plugin that drives work through three stages:
+A Cursor / Claude / Antigravity plugin that drives work through three stages:
 
 ```
 specs/  ──►  plans/  ──►  tasks/
@@ -15,13 +15,47 @@ specs/  ──►  plans/  ──►  tasks/
 
 | Folder | Purpose |
 |---|---|
+| `.cursor-plugin/plugin.json` | Cursor plugin manifest |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest |
 | `plugin.json` | Antigravity plugin manifest |
 | `skills/` | `init`, `use-developer`, `brainstorming`, `grill-me`, `prototype`, `write-spec`, `write-plan`, `break-into-tasks`, `executing-plans`, `requesting-code-review`, `verification-before-completion`, `parallel-agents-with-worktrees`, `writing-skills`, `convert-document-to-md`, `diagram-design`, `brand-guidelines`, `design-design-critique`, `design-accessibility-review`, `web-design-styles`, `shadcn`, `vercel-react-best-practices` |
-| `agents/` | `spec-writer`, `planner`, `task-runner` — subagents for each stage |
-| `hooks/` | Hook config (session start reminder of the workflow) |
-| `rules/` | Standing rules Claude follows in every stage |
+| `agents/` | One agent per workflow stage/skill — see list below |
+| `hooks/` | Hook configs (`hooks.json` for Claude, `hooks-cursor.json` for Cursor) |
+| `rules/` | Standing rules (`.md` for Claude, `.mdc` for Cursor) |
 | `specs/`, `plans/`, `tasks/` | The working documents, each with a `_template.md` |
+
+## Install in Cursor
+
+**Local (dev):** copy this repo into `~/.cursor/plugins/local/developer` (keep `.cursor-plugin/plugin.json`), then reload the window (`Developer: Reload Window`) and confirm skills/rules under **Customize**.
+
+**From GitHub:** import `https://github.com/FarooqProProgrammer/the-developer` as a marketplace/plugin source, or submit via [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish).
+
+## Agents
+
+| Agent | Skill | Role |
+|---|---|---|
+| `developer-router` | `use-developer` | Route into the right next step |
+| `brainstormer` | `brainstorming` | Explore ideas before a spec |
+| `decision-griller` | `grill-me` | Pressure-test decisions |
+| `spec-writer` | `write-spec` | Write `specs/` |
+| `planner` | `write-plan` | Write `plans/` |
+| `task-breaker` | `break-into-tasks` | Write `tasks/` |
+| `task-runner` | (task execution) | Implement one task |
+| `plan-executor` | `executing-plans` | Execute a full plan inline |
+| `code-reviewer` | `requesting-code-review` | Review against plan/rules |
+| `verifier` | `verification-before-completion` | Prove it works before done |
+| `prototyper` | `prototype` | Throwaway design/logic prototype |
+| `repo-initializer` | `init` | Generate root `AGENTS.md` |
+| `parallel-worktree-runner` | `parallel-agents-with-worktrees` | Parallel tasks in worktrees |
+| `document-converter` | `convert-document-to-md` | Convert docs → Markdown |
+| `skill-writer` | `writing-skills` | Create/refine skills |
+| `diagram-designer` | `diagram-design` | Technical diagrams |
+| `brand-guidelines` | `brand-guidelines` | Brand look-and-feel |
+| `design-critic` | `design-design-critique` | Design critique |
+| `accessibility-reviewer` | `design-accessibility-review` | WCAG 2.1 AA audit |
+| `web-design-stylist` | `web-design-styles` | UI style direction |
+| `shadcn-specialist` | `shadcn` | shadcn/ui workflows |
+| `react-performance` | `vercel-react-best-practices` | React/Next performance |
 
 ## Naming
 

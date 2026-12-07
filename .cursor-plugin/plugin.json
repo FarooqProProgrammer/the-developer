@@ -1,0 +1,31 @@
+{
+  "name": "developer",
+  "displayName": "The Developer",
+  "version": "0.1.0",
+  "description": "Spec → Plan → Tasks → Prototype workflow with skills, rules, agents, and hooks for structured software engineering in Cursor.",
+  "author": {
+    "name": "Muhammad"
+  },
+  "homepage": "https://github.com/FarooqProProgrammer/the-developer",
+  "repository": "https://github.com/FarooqProProgrammer/the-developer",
+  "keywords": [
+    "developer",
+    "workflow",
+    "spec",
+    "plan",
+    "tasks",
+    "skills",
+    "brainstorming",
+    "code-review",
+    "verification",
+    "ui",
+    "design"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": [
+    "./rules/coding-standards.mdc",
+    "./rules/workflow.mdc"
+  ],
+  "hooks": "./hooks/hooks-cursor.json"
+}
