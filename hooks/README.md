@@ -7,7 +7,7 @@
 
 ## Current hooks
 
-- **Session start**: reminds the agent of the spec → plan → tasks workflow.
+- **Session start**: Claude Code runs `scripts/workflow.mjs session`, which loads the workflow rules and the state of every feature. Cursor prints a one-line reminder.
 - **Prompt polish** (`scripts/prompt-polish.mjs`): runs the **`prompt-polisher` agent** on **Claude Haiku 5.5** via `claude -p --bare`.
   - Requires the `claude` CLI on PATH (subscription or API auth).
   - Skips `//raw`, slash-commands, and very short prompts.

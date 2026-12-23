@@ -10,6 +10,7 @@ status: in-progress   # in-progress | done
 
 - [ ] **T1 — <short title>**
   - Files: `path/to/file`
+  - Covers: AC1
   - Done when: <test passes / command runs / page shows X>
   - Depends on: —
   - Parallel: no (foundation)
@@ -19,6 +20,7 @@ status: in-progress   # in-progress | done
 
 - [ ] **T2 — <short title>**
   - Files: `path/to/module-a`
+  - Covers: AC1
   - Done when: <test passes / command runs / page shows X>
   - Depends on: T1
   - Parallel: yes (Wave 2)
@@ -26,6 +28,7 @@ status: in-progress   # in-progress | done
 
 - [ ] **T3 — <short title>**
   - Files: `path/to/module-b`
+  - Covers: AC1
   - Done when: <test passes / command runs / page shows X>
   - Depends on: T1
   - Parallel: yes (Wave 2)
@@ -35,6 +38,7 @@ status: in-progress   # in-progress | done
 
 - [ ] **T4 — <short title>**
   - Files: `path/to/index-or-routes`
+  - Covers: AC1
   - Done when: <full integration / E2E check passes>
   - Depends on: T2, T3
   - Parallel: no (integration)

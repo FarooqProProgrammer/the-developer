@@ -1,6 +1,7 @@
 # Workflow rules
 
 - Work flows one way: **spec → plan → tasks → code**. Always start every request or prompt with a spec (`write-spec`) unless an `approved` spec already exists or the developer explicitly asks to skip it.
+- Specs, plans and code must respect `rules/constitution.md`.
 - A stage starts only when the previous document has `status: approved`. Only the developer approves.
 - Spec, plan and task files for one feature share the same `NNNN-<slug>` name.
 - If the code disagrees with the plan, update the plan first, then the tasks, then continue.

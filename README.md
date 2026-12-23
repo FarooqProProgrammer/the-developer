@@ -11,6 +11,27 @@ specs/  ──►  plans/  ──►  tasks/
 2. **Plan** (`plans/`) — how we will build it. Approach, design decisions, affected files, risks. Each plan links to exactly one spec.
 3. **Tasks** (`tasks/`) — small, ordered, checkable units of work derived from a plan. Each task links to its plan and is done when its "Done when" line is true.
 
+## Commands (Claude Code)
+
+| Command | What it does |
+|---|---|
+| `/developer:setup` | Add `specs/`, `plans/`, `tasks/`, `rules/` to your project |
+| `/developer:constitution` | Set the project's non-negotiable principles |
+| `/developer:specify <idea>` | Write a numbered spec |
+| `/developer:clarify <id>` | Resolve open questions |
+| `/developer:approve spec\|plan <id>` | Your sign-off; only you can run it |
+| `/developer:plan <id>` | Plan an approved spec |
+| `/developer:tasks <id>` | Break an approved plan into tasks |
+| `/developer:analyze <id>` | Cross-check spec, plan and tasks |
+| `/developer:implement <id>` | Build it, test first |
+| `/developer:status` | What comes next |
+
+```
+setup -> constitution -> specify -> clarify -> approve -> plan -> approve -> tasks -> analyze -> implement -> finish
+```
+
+`scripts/workflow.mjs` does the numbering, gates and consistency checks, so they do not depend on the model remembering them. It needs Node 18+. Run its tests with `node --test tests/*.test.mjs`.
+
 ## Layout
 
 | Folder | Purpose |
@@ -18,6 +39,8 @@ specs/  ──►  plans/  ──►  tasks/
 | `.cursor-plugin/plugin.json` | Cursor plugin manifest |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest |
 | `plugin.json` | Antigravity plugin manifest |
+| `commands/` | Slash commands for each stage |
+| `scripts/` | `workflow.mjs`: numbering, gates, consistency checks |
 | `skills/` | … + `seo-audit`, `ai-seo`, `programmatic-seo`, `schema`, `seo` (Addy Osmani), `design-taste-frontend`, `responsive-design`, `responsiveness-check`, … |
 | `agents/` | One agent per workflow stage/skill — see list below |
 | `hooks/` | Hook configs (`hooks.json` for Claude, `hooks-cursor.json` for Cursor) — includes Haiku prompt-polish on submit |

@@ -19,6 +19,7 @@ One or two paragraphs on the overall approach.
 ## Acceptance criteria coverage
 | Spec criterion | Covered by |
 |---|---|
+| AC1 | |
 
 ## Testing strategy
 - 

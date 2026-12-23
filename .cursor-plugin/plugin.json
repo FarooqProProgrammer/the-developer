@@ -23,6 +23,7 @@
   ],
   "skills": "./skills/",
   "agents": "./agents/",
+  "commands": "./commands/",
   "rules": [
     "./rules/coding-standards.mdc",
     "./rules/workflow.mdc"

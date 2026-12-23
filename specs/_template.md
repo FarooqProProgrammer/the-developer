@@ -19,7 +19,8 @@ What is wrong or missing today, and for whom?
 - 
 
 ## Acceptance criteria
-- [ ] Given ..., when ..., then ...
+<!-- Number every criterion; plans and tasks refer to these ids. -->
+- [ ] **AC1**: Given ..., when ..., then ...
 
 ## Open questions
 - 

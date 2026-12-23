@@ -34,6 +34,10 @@ Intelligently route any request to the right `developer` skill or agent instead 
 - `prototype` — Build throwaway logic HTML demos (`LOGIC.md`) or multi-variant UI prototypes (`UI.md`) to answer a design question.
 
 ### Execution & Quality Gates
+- `analyze-consistency` — Cross-check spec, plan and tasks before implementing.
+- `test-driven-development` — Failing test first for every behaviour change.
+- `systematic-debugging` — Root cause before any fix.
+- `finishing-work` — Verify criteria, review, close statuses, let the developer pick how to integrate.
 - `executing-plans` — Execute an `approved` plan inline in one context with one final review.
 - `task-runner` (agent) — Implement one task at a time from `tasks/`, verify its `"Done when"` check, and tick it off.
 - `parallel-agents-with-worktrees` (agent: `parallel-worktree-runner`) — Run Wave-based parallel tasks (2+ independent tasks on disjoint files) side by side in isolated git worktrees, then audit, merge sequentially, and run post-wave integration checks.
